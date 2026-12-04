@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Royal Stay Hotel</title>
+
+  <!-- Google Fonts - Easy to read and beautiful -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+
+    /* ===========================
+       GENERAL / RESET STYLES
+       =========================== */
+
+    /* Remove default spacing from all elements */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Set base font and background */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff8f0;
+      color: #333;
+    }
+
+    /* Make links have no underline by default */
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    /* ===========================
+       TOP NAVIGATION BAR
+       =========================== */
+
+    nav {
+      background-color: #1a1a2e;   /* Dark navy background */
+      display: flex;
+      justify-content: space-between;  /* Logo on left, links on right */
+      align-items: center;
+      padding: 18px 60px;
+      position: sticky;   /* Stays at the top when you scroll */
+      top: 0;
+      z-index: 100;       /* Appears above everything else */
+    }
+
+    /* Hotel name / logo text */
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: #f9c74f;     /* Golden yellow color */
+    }
+
+    /* Container for nav links */
+    .nav-links {
+      display: flex;
+      gap: 30px;          /* Space between each link */
+      list-style: none;
+    }
+
+    /* Each nav link */
+    .nav-links a {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 400;
+
+      /* Transition = smooth change when hovered */
+      transition: color 0.3s ease;
+    }
+
+    /* When you hover over a nav link, it turns yellow */
+    .nav-links a:hover {
+      color: #f9c74f;
+    }
+
+
+    /* ===========================
+       HERO SECTION (Big banner at top)
+       =========================== */
+
+    .hero {
+      /* Colorful gradient background */
+      background: linear-gradient(135deg, #e96c2f, #f9c74f, #43aa8b);
+      height: 90vh;         /* 90% of the screen height */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+
+      /* Fade in animation when page loads */
+      animation: fadeIn 1.2s ease;
+    }
+
+    /* Hero main heading */
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      color: #ffffff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);  /* Soft shadow behind text */
+      margin-bottom: 16px;
+    }
+
+    /* Subtitle text in hero */
+    .hero p {
+      font-size: 18px;
+      color: #fff8f0;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    /* Book Now button */
+    .btn {
+      background-color: #1a1a2e;
+      color: #f9c74f;
+      padding: 14px 36px;
+      border-radius: 50px;      /* Rounded pill shape */
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+
+      /* Smooth transition for hover effect */
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    /* When you hover over the button */
+    .btn:hover {
+      background-color: #f9c74f;
+      color: #1a1a2e;
+      transform: scale(1.05);   /* Slightly grows bigger */
+    }
+
+
+    /* ===========================
+       SECTION TITLE (used in multiple sections)
+       =========================== */
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+
+    /* ===========================
+       ROOMS SECTION
+       =========================== */
+
+    .rooms {
+      padding: 70px 60px;
+      background-color: #fff8f0;
+    }
+
+    /* Grid layout - 3 cards in a row */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
+      gap: 30px;
+    }
+
+    /* Each room card */
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+
+      /* Smooth transition on hover */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* When you hover over a card */
+    .card:hover {
+      transform: translateY(-8px);     /* Moves card upward */
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);  /* Stronger shadow */
+    }
+
+    /* Colored banner at the top of each card */
+    .card-img {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;    /* Big emoji icon */
+    }
+
+    /* Different colors for each card banner */
+    .card-img.orange { background: linear-gradient(135deg, #e96c2f, #f9c74f); }
+    .card-img.green  { background: linear-gradient(135deg, #43aa8b, #90e0c8); }
+    .card-img.blue   { background: linear-gradient(135deg, #4361ee, #7fb3f5); }
+
+    /* Text area inside each card */
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      font-size: 20px;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* Price tag in the card */
+    .price {
+      font-size: 18px;
+      font-weight: 600;
+      color: #e96c2f;
+    }
+
+
+    /* ===========================
+       AMENITIES SECTION
+       =========================== */
+
+    .amenities {
+      padding: 70px 60px;
+      background-color: #1a1a2e;  /* Dark background */
+    }
+
+    /* Section title in white for dark background */
+    .amenities .section-title {
+      color: #f9c74f;
+    }
+
+    .amenities .section-subtitle {
+      color: #aaa;
+    }
+
+    /* Grid layout - 4 items in a row */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    /* Each amenity box */
+    .amenity-box {
+      background-color: #2d2d4e;
+      border-radius: 14px;
+      padding: 30px 20px;
+      text-align: center;
+
+      /* Smooth transition for hover */
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Hover effect for amenity box */
+    .amenity-box:hover {
+      background-color: #e96c2f;
+      transform: scale(1.05);
+    }
+
+    /* Big icon emoji */
+    .amenity-box .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .amenity-box h4 {
+      font-size: 16px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .amenity-box p {
+      font-size: 13px;
+      color: #bbb;
+      margin-top: 6px;
+    }
+
+
+    /* ===========================
+       GALLERY SECTION
+       =========================== */
+
+    .gallery {
+      padding: 70px 60px;
+      background-color: #fff8f0;
+    }
+
+    /* Grid layout - 4 colored boxes */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* Each gallery box */
+    .gallery-item {
+      height: 200px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      cursor: pointer;
+
+      /* Smooth transition for hover */
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Hover effect */
+    .gallery-item:hover {
+      transform: scale(1.04);
+      opacity: 0.9;
+    }
+
+    /* Different colors for each gallery box */
+    .g1 { background: linear-gradient(135deg, #f77f00, #f9c74f); }
+    .g2 { background: linear-gradient(135deg, #43aa8b, #52b788); }
+    .g3 { background: linear-gradient(135deg, #4361ee, #3a86ff); }
+    .g4 { background: linear-gradient(135deg, #e63946, #ff6b6b); }
+
+
+    /* ===========================
+       TESTIMONIALS SECTION
+       =========================== */
+
+    .testimonials {
+      padding: 70px 60px;
+      background: linear-gradient(135deg, #43aa8b, #4361ee);
+    }
+
+    .testimonials .section-title {
+      color: #ffffff;
+    }
+
+    .testimonials .section-subtitle {
+      color: #d0f0ea;
+    }
+
+    /* Grid layout - 3 review cards */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Each review card */
+    .review-card {
+      background-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white */
+      border-radius: 16px;
+      padding: 28px;
+      color: #ffffff;
+
+      /* Smooth transition for hover */
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Hover effect */
+    .review-card:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-5px);
+    }
+
+    /* Star rating */
+    .stars {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Review text */
+    .review-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      color: #e8f4f0;
+    }
+
+    /* Reviewer name */
+    .reviewer {
+      font-weight: 600;
+      font-size: 15px;
+      color: #f9c74f;
+    }
+
+
+    /* ===========================
+       CONTACT / BOOKING SECTION
+       =========================== */
+
+    .contact {
+      padding: 70px 60px;
+      background-color: #fff8f0;
+      text-align: center;
+    }
+
+    /* The form box */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;   /* Center the form */
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Each row in the form */
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    /* Label text above each input */
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    /* Input fields */
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+
+      /* Smooth transition when focused */
+      transition: border-color 0.3s ease;
+    }
+
+    /* When you click on an input field, border turns orange */
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #e96c2f;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      background: linear-gradient(135deg, #e96c2f, #f9c74f);
+      color: #1a1a2e;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+
+      /* Smooth transition for hover */
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    /* Hover effect for submit button */
+    .submit-btn:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+
+    /* ===========================
+       FOOTER
+       =========================== */
+
+    footer {
+      background-color: #1a1a2e;
+      color: #aaa;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    /* Hotel name in footer */
+    footer .logo {
+      font-size: 22px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    footer p {
+      font-size: 13px;
+    }
+
+    /* Footer links */
+    .footer-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 14px 0;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+
+    /* Hover on footer links */
+    .footer-links a:hover {
+      color: #f9c74f;
+    }
+
+
+    /* ===========================
+       FADE IN ANIMATION
+       =========================== */
+
+    /* This defines how the animation works */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;           /* Start invisible */
+        transform: translateY(20px);  /* Start slightly below */
+      }
+      to {
+        opacity: 1;           /* End fully visible */
+        transform: translateY(0);     /* End at normal position */
+      }
+    }
+
+    /* Apply fadeIn to all sections when page loads */
+    .rooms,
+    .amenities,
+    .gallery,
+    .testimonials,
+    .contact {
+      animation: fadeIn 1s ease;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================
+       NAVIGATION BAR
+       ================== -->
+  <nav>
+    <div class="logo">🏨 Royal Stay</div>
+    <ul class="nav-links">
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Book Now</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ==================
+       HERO SECTION
+       ================== -->
+  <section class="hero">
+    <h1>Welcome to Royal Stay</h1>
+    <p>Experience luxury, comfort, and unforgettable memories.</p>
+    <a href="#contact" class="btn">Book Your Stay</a>
+  </section>
+
+
+  <!-- ==================
+       ROOMS SECTION
+       ================== -->
+  <section class="rooms" id="rooms">
+    <h2 class="section-title">Our Rooms</h2>
+    <p class="section-subtitle">Choose the perfect room for your stay</p>
+
+    <div class="rooms-grid">
+
+      <!-- Room Card 1 -->
+      <div class="card">
+        <div class="card-img orange">🛏️</div>
+        <div class="card-body">
+          <h3>Deluxe Room</h3>
+          <p>A cozy and comfortable room with a city view, perfect for solo travelers.</p>
+          <span class="price">$120 / night</span>
+        </div>
+      </div>
+
+      <!-- Room Card 2 -->
+      <div class="card">
+        <div class="card-img green">🌿</div>
+        <div class="card-body">
+          <h3>Garden Suite</h3>
+          <p>Enjoy the calm green surroundings. Perfect for families and couples.</p>
+          <span class="price">$180 / night</span>
+        </div>
+      </div>
+
+      <!-- Room Card 3 -->
+      <div class="card">
+        <div class="card-img blue">👑</div>
+        <div class="card-body">
+          <h3>Royal Penthouse</h3>
+          <p>The most luxurious suite with a rooftop terrace and stunning ocean view.</p>
+          <span class="price">$350 / night</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================
+       AMENITIES SECTION
+       ================== -->
+  <section class="amenities" id="amenities">
+    <h2 class="section-title">Hotel Amenities</h2>
+    <p class="section-subtitle">Everything you need for a perfect stay</p>
+
+    <div class="amenities-grid">
+
+      <div class="amenity-box">
+        <div class="icon">🏊</div>
+        <h4>Swimming Pool</h4>
+        <p>Open 6am – 10pm</p>
+      </div>
+
+      <div class="amenity-box">
+        <div class="icon">🍽️</div>
+        <h4>Fine Dining</h4>
+        <p>World class cuisine</p>
+      </div>
+
+      <div class="amenity-box">
+        <div class="icon">💆</div>
+        <h4>Spa & Wellness</h4>
+        <p>Relax and recharge</p>
+      </div>
+
+      <div class="amenity-box">
+        <div class="icon">🏋️</div>
+        <h4>Fitness Center</h4>
+        <p>24/7 gym access</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================
+       GALLERY SECTION
+       ================== -->
+  <section class="gallery" id="gallery">
+    <h2 class="section-title">Photo Gallery</h2>
+    <p class="section-subtitle">A glimpse of your next paradise</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item g1">🌅</div>
+      <div class="gallery-item g2">🌿</div>
+      <div class="gallery-item g3">🏙️</div>
+      <div class="gallery-item g4">🌊</div>
+    </div>
+  </section>
+
+
+  <!-- ==================
+       TESTIMONIALS SECTION
+       ================== -->
+  <section class="testimonials" id="reviews">
+    <h2 class="section-title">What Our Guests Say</h2>
+    <p class="section-subtitle">Real reviews from real guests</p>
+
+    <div class="review-grid">
+
+      <!-- Review 1 -->
+      <div class="review-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"The Royal Stay hotel is absolutely amazing. The staff was so kind and the rooms were incredibly clean and spacious!"</p>
+        <span class="reviewer">— Sarah M., New York</span>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"We had our honeymoon here and it was perfect! The penthouse view is breathtaking. Highly recommend!"</p>
+        <span class="reviewer">— Raj & Priya, India</span>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"Best hotel experience I've ever had. The spa was relaxing and the food was absolutely delicious!"</p>
+        <span class="reviewer">— Marco T., Italy</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================
+       CONTACT / BOOKING SECTION
+       ================== -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Book Your Stay</h2>
+    <p class="section-subtitle">Fill in the details and we'll get back to you</p>
+
+    <div class="contact-form">
+
+      <div class="form-group">
+        <label for="name">Your Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Joel Smith" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. joel@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="checkin">Check-In Date</label>
+        <input type="date" id="checkin" />
+      </div>
+
+      <div class="form-group">
+        <label for="checkout">Check-Out Date</label>
+        <input type="date" id="checkout" />
+      </div>
+
+      <div class="form-group">
+        <label for="room">Select Room Type</label>
+        <select id="room">
+          <option value="">-- Choose a Room --</option>
+          <option value="deluxe">Deluxe Room - $120/night</option>
+          <option value="garden">Garden Suite - $180/night</option>
+          <option value="penthouse">Royal Penthouse - $350/night</option>
+        </select>
+      </div>
+
+      <button class="submit-btn">Confirm Booking 🎉</button>
+
+    </div>
+  </section>
+
+
+  <!-- ==================
+       FOOTER
+       ================== -->
+  <footer>
+    <span class="logo">🏨 Royal Stay</span>
+    <ul class="footer-links">
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p>© 2026 Royal Stay Hotel. All rights reserved.</p>
+  </footer>
+
+
+</body>
+</html>
